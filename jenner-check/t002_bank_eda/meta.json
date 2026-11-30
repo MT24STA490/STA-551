@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_bank_eda",
+  "source_file": "Ass_2.sas",
+  "source_blob_sha": "e73bb477cbd606e8dc8d4a1ff323296af1c8a7c1",
+  "source_commit": "1bb3a74b87ab9f32582077ecf19b329c600f3e25",
+  "notes": "Bank marketing EDA (contents, FREQ, UNIVARIATE, SGPLOT, transformations, SGSCATTER). 60 sample rows of BankMarketingCSV.csv written by autoexec.sas; paths redirected. The closing PROC FREQ (plots=MOSAIC) is not included."
+}

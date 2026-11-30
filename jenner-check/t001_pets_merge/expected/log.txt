@@ -1,0 +1,368 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample rows copied from this repo's CSV files, written to a temp folder so PROC IMPORT can read them */
+3
+4          filename f1 "%sysfunc(pathname(work))/PetsInfomation.csv";
+NOTE: Fileref F1 assigned to /tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/PetsInfomation.csv.
+5          data _null_;
+6            file f1;
+7            infile datalines truncover;
+8            input;
+9            put _infile_;
+10         datalines;
+42         ;
+43         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref f1 (/tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/PetsInfomation.csv)
+NOTE: Processing inline DATALINES (31 lines)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44
+45         filename f2 "%sysfunc(pathname(work))/PetsOwners.csv";
+NOTE: Fileref F2 assigned to /tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/PetsOwners.csv.
+46         data _null_;
+47           file f2;
+48           infile datalines truncover;
+49           input;
+50           put _infile_;
+51         datalines;
+81         ;
+82         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref f2 (/tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/PetsOwners.csv)
+NOTE: Processing inline DATALINES (29 lines)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+83
+84         filename f3 "%sysfunc(pathname(work))/ProceduresDetails.csv";
+NOTE: Fileref F3 assigned to /tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/ProceduresDetails.csv.
+85         data _null_;
+86           file f3;
+87           infile datalines truncover;
+88           input;
+89           put _infile_;
+90         datalines;
+133        ;
+134        run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref f3 (/tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/ProceduresDetails.csv)
+NOTE: Processing inline DATALINES (42 lines)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+135
+136        filename f4 "%sysfunc(pathname(work))/ProceduresHistory.csv";
+NOTE: Fileref F4 assigned to /tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/ProceduresHistory.csv.
+137        data _null_;
+138          file f4;
+139          infile datalines truncover;
+140          input;
+141          put _infile_;
+142        datalines;
+155        ;
+156        run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref f4 (/tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/ProceduresHistory.csv)
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+157
+158        /*********************************************
+159          	Assignment 1: Merging Data Sets
+160          	Mikaela Taylor
+161          	7/6/23
+162        	Tasks: Merging Pet Data Sets
+163
+164        **********************************************/
+165        /*creating a library shortcut to access existing library*/
+166        LIBNAME sql "%sysfunc(pathname(work))";
+NOTE: Library SQL assigned path=/tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57.
+167
+168
+169        /* loading four data files from github using the url's*/
+170
+171        filename data1 url 'https://github.com/MT24STA490/STA-551/blob/main/PetsInfomation.csv';
+NOTE: Fileref DATA1 assigned to device URL (payload: https://github.com/MT24STA490/STA-551/blob/main/PetsInfomation.csv).
+WARNING: FILENAME URL for DATA1 blocked by sandbox; fileref registered as empty source.
+172        filename data2 url 'https://github.com/MT24STA490/STA-551/blob/main/PetsOwners.csv';
+NOTE: Fileref DATA2 assigned to device URL (payload: https://github.com/MT24STA490/STA-551/blob/main/PetsOwners.csv).
+WARNING: FILENAME URL for DATA2 blocked by sandbox; fileref registered as empty source.
+173        filename data3 url 'https://github.com/MT24STA490/STA-551/blob/main/ProceduresDetails.csv';
+NOTE: Fileref DATA3 assigned to device URL (payload: https://github.com/MT24STA490/STA-551/blob/main/ProceduresDetails.csv).
+WARNING: FILENAME URL for DATA3 blocked by sandbox; fileref registered as empty source.
+174        filename data4 url 'https://github.com/MT24STA490/STA-551/blob/main/ProceduresHistory.csv';
+NOTE: Fileref DATA4 assigned to device URL (payload: https://github.com/MT24STA490/STA-551/blob/main/ProceduresHistory.csv).
+WARNING: FILENAME URL for DATA4 blocked by sandbox; fileref registered as empty source.
+175
+176
+177        /*importing data sets from SAS folder*/
+178        PROC IMPORT OUT= SQL.info
+179                    DATAFILE= "%sysfunc(pathname(work))/PetsInfomation.csv"
+180                    DBMS=CSV REPLACE;
+181             GETNAMES=YES;
+182        	 GUESSINGROWS = MAX;
+183             DATAROW=2;
+184        RUN;
+NOTE: PROC IMPORT datafile=/tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/PetsInfomation.csv out=SQL.INFO
+
+30 rows created in SQL.INFO from /tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/PetsInfomation.csv.
+NOTE: SQL.INFO data set was successfully created.
+185        /*importing data sets from SAS folder*/
+186        PROC IMPORT OUT= SQL.owner
+187                    DATAFILE= "%sysfunc(pathname(work))/PetsOwners.csv"
+188                    DBMS=CSV REPLACE;
+189             GETNAMES=YES;
+190        	 GUESSINGROWS = MAX;
+191             DATAROW=2;
+192        RUN;
+NOTE: PROC IMPORT datafile=/tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/PetsOwners.csv out=SQL.OWNER
+
+28 rows created in SQL.OWNER from /tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/PetsOwners.csv.
+NOTE: SQL.OWNER data set was successfully created.
+193        /*importing data sets from SAS folder*/
+194        PROC IMPORT OUT= SQL.details
+195                    DATAFILE= "%sysfunc(pathname(work))/ProceduresDetails.csv"
+196                    DBMS=CSV REPLACE;
+197             GETNAMES=YES;
+198        	 GUESSINGROWS = MAX;
+199             DATAROW=2;
+200        RUN;
+NOTE: PROC IMPORT datafile=/tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/ProceduresDetails.csv out=SQL.DETAILS
+
+41 rows created in SQL.DETAILS from /tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/ProceduresDetails.csv.
+NOTE: SQL.DETAILS data set was successfully created.
+201        /*importing data sets from SAS folder*/
+202        PROC IMPORT OUT= SQL.history
+203                    DATAFILE= "%sysfunc(pathname(work))/ProceduresHistory.csv"
+204                    DBMS=CSV REPLACE;
+205             GETNAMES=YES;
+206        	 GUESSINGROWS = MAX;
+207             DATAROW=2;
+208        RUN;
+NOTE: PROC IMPORT datafile=/tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/ProceduresHistory.csv out=SQL.HISTORY
+
+11 rows created in SQL.HISTORY from /tmp/work/r_3693040a22e446eaa5e9c274d0280d9b/work/70095b47-5d35-413d-8d2f-a735889e6f57/ProceduresHistory.csv.
+NOTE: SQL.HISTORY data set was successfully created.
+209        /*counting how many observations there are in info dataset : 100*/
+210        PROC SQL;
+211        SELECT COUNT(*)
+212        FROM sql.info;
+213        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+214        /*counting how many observations there are in owner dataset: 89*/
+215        PROC SQL;
+216        SELECT COUNT(*)
+217        FROM sql.owner;
+218        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+219        /*counting how many observations there are in details dataset: 41*/
+220        PROC SQL;
+221        SELECT COUNT(*)
+222        FROM sql.details;
+223        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+224        /*counting how many observations there are in history dataset: 2284*/
+225        PROC SQL;
+226        SELECT COUNT(*)
+227        FROM sql.history;
+228        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+229
+230        * sorting pet info data set by PetID in Ascending ordering;
+231        PROC SQL;
+232        SELECT *
+233        FROM sql.info
+234        ORDER BY PetID ASC;
+235        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+236
+237        * sorting pet history data set by PetID in Ascending ordering;
+238        PROC SQL;
+239        SELECT *
+240        FROM sql.history
+241        ORDER BY PetID ASC;
+242        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+243
+244        /*looking for null observations in info dataset under PetID: 0*/
+245        PROC SQL;
+246        SELECT *
+247        FROM sql.info
+248        WHERE PetID IS NULL;
+249        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+250
+251        /*looking for null observations in history dataset under PetID: 0*/
+252        PROC SQL;
+253        SELECT *
+254        FROM sql.history
+255        WHERE PetID IS NULL;
+256        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+257
+258        /*making proceduresubcode character for history*/
+259        data sql.history1;
+260        set sql.history;
+261        prosubcode = put(ProcedureSubCode, 9.);
+262        run;
+NOTE: DATA SQL.HISTORY1
+
+
+NOTE: There were 11 observations read from the data set SQL.HISTORY.
+NOTE: The data set SQL.HISTORY1 has 11 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+263        proc print data = sql.history1;
+264        run;
+NOTE: PROC PRINT data=SQL.HISTORY1
+
+NOTE: PROC PRINT completed: 11 observations printed, 5 variables
+265
+266        /*making proceduresubcode character for details*/
+267        data sql.details1;
+268        set sql.details;
+269        prosubcode = put(ProcedureSubCode, 9.);
+270        run;
+NOTE: DATA SQL.DETAILS1
+
+
+NOTE: There were 41 observations read from the data set SQL.DETAILS.
+NOTE: The data set SQL.DETAILS1 has 41 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+271        proc print data = sql.details1;
+272        run;
+NOTE: PROC PRINT data=SQL.DETAILS1
+
+NOTE: PROC PRINT completed: 41 observations printed, 5 variables
+273
+274        /*defining new key*/
+275        PROC SQL;
+276        CREATE TABLE sql.details_key AS
+277        SELECT *,
+278              ProcedureType||'-'||prosubcode AS Key
+279        FROM sql.details1;
+280        QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table SQL.DETAILS_KEY created.
+NOTE: PROC SQL statement used.
+281
+282        /*defining new key*/
+283        PROC SQL;
+284        CREATE TABLE sql.hist_key AS
+285        SELECT *,
+286               ProcedureType||'-'||prosubcode AS Key
+287        FROM sql.history1;
+288        QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table SQL.HIST_KEY created.
+NOTE: PROC SQL statement used.
+289
+290        *full join between details and history data sets by key getting 2,284 observations;
+291        PROC SQL;
+292        CREATE TABLE sql.FULLTJOIN0 AS
+293        SELECT *
+294        FROM sql.hist_key AS A
+295        FULL JOIN sql.details_key AS B
+296        ON A.key = B.key;
+297        QUIT;
+NOTE: PROC SQL 
+
+WARNING: Variable proceduretype already exists on file SQL.FULLTJOIN0.
+WARNING: Variable proceduresubcode already exists on file SQL.FULLTJOIN0.
+WARNING: Variable prosubcode already exists on file SQL.FULLTJOIN0.
+WARNING: Variable key already exists on file SQL.FULLTJOIN0.
+NOTE: Table SQL.FULLTJOIN0 created.
+NOTE: PROC SQL statement used.
+298
+299
+300        /*inner join to get observations shared between info and history datasets by PetID*/
+301        PROC SQL;
+302        SELECT *
+303        FROM sql.hist_key AS history
+304        JOIN sql.info AS info
+305        ON history.PetID = info.PetID;
+306        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+307
+308        *full join between info and history data sets by PetID getting 2,350 observations;
+309        PROC SQL;
+310        CREATE TABLE sql.FULLTJOIN1 AS
+311        SELECT *
+312        FROM sql.FULLTJOIN0 AS A
+313        FULL JOIN sql.info AS B
+314        ON A.PetID = B.PetID;
+315        QUIT;
+NOTE: PROC SQL 
+
+WARNING: Variable petid already exists on file SQL.FULLTJOIN1.
+NOTE: Table SQL.FULLTJOIN1 created.
+NOTE: PROC SQL statement used.
+316
+317
+318        /*inner join to get observations shared between info and owner datasets by ownerID*/
+319        PROC SQL;
+320        SELECT *
+321        FROM sql.info AS info
+322        JOIN sql.owner AS owner
+323        ON info.OwnerID = owner.OwnerID;
+324        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+325
+326        *full join between info and owner data sets by OwnerID getting 2,350 observations;
+327        PROC SQL;
+328        CREATE TABLE sql.FULLTJOIN2 AS
+329        SELECT *
+330        FROM sql.owner AS A
+331        FULL JOIN sql.FULLTJOIN1 AS B
+332        ON A.OwnerID = B.OwnerID;
+333        QUIT;
+NOTE: PROC SQL 
+
+WARNING: Variable name already exists on file SQL.FULLTJOIN2.
+WARNING: Variable ownerid already exists on file SQL.FULLTJOIN2.
+NOTE: Table SQL.FULLTJOIN2 created.
+NOTE: PROC SQL statement used.
+334
+335        */ All of the information was maintained in the final data set as the inner joins showed
+336        how many observations each data set shared with eachother, and the fulljoins combined the
+337        data sets based on common variables.*/
+338
+339
