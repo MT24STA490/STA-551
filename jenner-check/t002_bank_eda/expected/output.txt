@@ -1,0 +1,1031 @@
+                                                   The Jenner System               08:27 Monday, November 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        SQL.DATA               Observations          60
+                          Member Type          DATA                   Variables             34
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 08:27:45    Deleted Observations  0
+                          Last Modified        11/30/2026 08:27:45    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_b8ae88c8501441de8df1d744818ac341/work/6e66f901-7259-4346-bbea-27ad256fdebe/data.parquet
+ Inode Number       908742
+ Access Permission  rw-r--r--
+ File Size (bytes)  21248
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable        Type    Len
+
+                                            2    age             Num       8
+                                            7    balance         Num       8
+                                           14    campaign        Num       8
+                                           23    cont            Char      7
+                                           10    contact         Char      7
+                                           11    day             Num       8
+                                           24    def             Char      3
+                                            6    default         Char      3
+                                           13    duration        Num       8
+                                           25    duration_min    Num       8
+                                           28    dur_min         Num       8
+                                           19    edu             Char      9
+                                            5    education       Char      9
+                                           33    grp_cmpn        Num       8
+                                           32    grp_job         Char     13
+                                           31    grp_mon         Char      4
+                                           29    grp_pd          Num       8
+                                           30    grp_pre         Num       8
+                                            8    housing         Char      3
+                                           20    hous_           Char      3
+                                            3    job             Char     13
+                                            9    loan            Char      3
+                                           21    mar             Char      8
+                                            4    marital         Char      8
+                                           12    month           Char      3
+                                           27    new_bal         Char     16
+                                           15    pdays           Num       8
+                                           22    pout            Char      7
+                                           17    poutcome        Char      7
+                                           16    previous        Num       8
+                                           26    trans_age       Num       8
+                                           18    y               Char      2
+                                           34    y_num           Num       8
+                                            1    _               Num       8
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                           marital     Frequency    Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           divorced            7     11.67            7        11.67
+                           married            35     58.33           42        70.00
+                           single             18     30.00           60       100.00
+
+                                                                  Cumulative    Cumulative
+                           education    Frequency    Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           primary              8     13.33            8        13.33
+                           secondary           30     50.00           38        63.33
+                           tertiary            14     23.33           52        86.67
+                           unknown              8     13.33           60       100.00
+
+                                                                 Cumulative    Cumulative
+                            default    Frequency    Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            no                59     98.33           59        98.33
+                            yes                1      1.67           60       100.00
+
+                                                                 Cumulative    Cumulative
+                            housing    Frequency    Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            no                 5      8.33            5         8.33
+                            yes               55     91.67           60       100.00
+
+                                                               Cumulative    Cumulative
+                             loan    Frequency    Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             no             49     81.67           49        81.67
+                             yes            11     18.33           60       100.00
+
+                                                                 Cumulative    Cumulative
+                            contact    Frequency    Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            unknown           60    100.00           60       100.00
+
+                                                                Cumulative    Cumulative
+                             month    Frequency    Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             may             60    100.00           60       100.00
+
+                                                                 Cumulative    Cumulative
+                           poutcome    Frequency    Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           unknown            60    100.00           60       100.00
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026     3
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026     4
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  age
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean               44.7333333    Sum Observations          2684
+                            Std Deviation      10.6673375    Variance             113.79209
+                            Skewness           -0.2293483    Kurtosis            -1.0986385
+                            Uncorrected SS         126778    Corrected SS        6713.73333
+                            Coeff Variation    23.8465072    Std Error Mean      1.37714736
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     44.73333     Std Deviation           10.66734
+                                 Median   44.50000     Variance               113.79209
+                                 Mode     58.00000     Range                   36.00000
+                                                       Interquartile Range     18.50000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t   32.4826    Pr > |t|    <.0001
+                                    Sign           M        30    Pr >= |M|   <.0001
+                                    Signed Rank    S       915    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.944883    Pr < W       0.0090
+                              Kolmogorov-Smirnov    D     0.097482    Pr > D      >0.1500
+                              Cramer-von Mises      W-Sq  0.111311    Pr > W-Sq    0.0813
+                              Anderson-Darling      A-Sq  0.855596    Pr > A-Sq    0.0263
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max        60.0
+                                                99%             60.0
+                                                95%             59.5
+                                                90%             58.0
+                                                75% Q3          54.5
+                                                50% Median      44.5
+                                                25% Q1          36.0
+                                                10%             29.0
+                                                5%              26.5
+                                                1%              24.0
+                                                0% Min          24.0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                               24        55        58        47
+                                               25        37        59        34
+                                               25        24        60        19
+                                               28        21        60        33
+                                               28         7        60        43
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                               Variable:  transformed_age
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean                3.7699399    Sum Observations    226.196394
+                            Std Deviation      0.25696822    Variance            0.06603267
+                            Skewness           -0.5932025    Kurtosis            -0.6074279
+                            Uncorrected SS     856.642739    Corrected SS        3.89592726
+                            Coeff Variation    6.81624178    Std Error Mean      0.03317445
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     3.769940     Std Deviation            0.25697
+                                 Median   3.795426     Variance                 0.06603
+                                 Mode     4.060443     Range                    0.91629
+                                                       Interquartile Range      0.41464
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  113.6398    Pr > |t|    <.0001
+                                    Sign           M        30    Pr >= |M|   <.0001
+                                    Signed Rank    S       915    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.929426    Pr < W       0.0019
+                              Kolmogorov-Smirnov    D     0.103397    Pr > D       0.1088
+                              Cramer-von Mises      W-Sq  0.158159    Pr > W-Sq    0.0194
+                              Anderson-Darling      A-Sq  1.147639    Pr > A-Sq   <0.0050
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max     4.09434
+                                                99%          4.09434
+                                                95%          4.08594
+                                                90%          4.06044
+                                                75% Q3       3.99816
+                                                50% Median   3.79543
+                                                25% Q1       3.58352
+                                                10%          3.36730
+                                                5%           3.27554
+                                                1%           3.17805
+                                                0% Min       3.17805
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                          3.17805        55   4.06044        47
+                                          3.21888        37   4.07754        34
+                                          3.21888        24   4.09434        19
+                                          3.33220        21   4.09434        33
+                                          3.33220         7   4.09434        43
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026     6
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026     7
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026     8
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026     9
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    10
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    11
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  balance
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean               420.683333    Sum Observations         25241
+                            Std Deviation      1438.73639    Variance            2069962.39
+                            Skewness           6.35354259    Kurtosis            44.6634987
+                            Uncorrected SS      132746249    Corrected SS         122127781
+                            Coeff Variation    341.999854    Std Error Mean      185.740069
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     420.6833     Std Deviation               1439
+                                 Median    61.5000     Variance                 2069962
+                                 Mode       0.0000     Range                      11007
+                                                       Interquartile Range    342.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  2.264904    Pr > |t|    0.0272
+                                    Sign           M        17    Pr >= |M|   <.0001
+                                    Signed Rank    S       482    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.339386    Pr < W       <.0001
+                              Kolmogorov-Smirnov    D     0.319994    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  2.445924    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  12.348539    Pr > A-Sq   <0.0050
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max     10635.0
+                                                99%          10635.0
+                                                95%           1824.5
+                                                90%            809.0
+                                                75% Q3         342.0
+                                                50% Median      61.5
+                                                25% Q1           0.0
+                                                10%            -89.5
+                                                5%            -245.0
+                                                1%            -372.0
+                                                0% Min        -372.0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                             -372        26      1291        51
+                                             -364        47      1506         4
+                                             -246        29      2143         1
+                                             -244        52      2586        41
+                                             -171        46     10635        35
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    12
+
+                                                The UNIVARIATE Procedure
+                                             Variable:  transformed_balance
+
+                                                        Moments
+
+                            N                          51    Sum Weights                 51
+                            Mean               5.30043498    Sum Observations    270.322184
+                            Std Deviation      4.25252368    Variance            18.0839576
+                            Skewness           1.31403318    Kurtosis            3.49573779
+                            Uncorrected SS     2337.02304    Corrected SS        904.197881
+                            Coeff Variation    80.2297111    Std Error Mean      0.59547242
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     5.300435     Std Deviation            4.25252
+                                 Median   4.834588     Variance                18.08396
+                                 Mode     0.000000     Range                   21.99104
+                                                       Interquartile Range      5.16124
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  8.901227    Pr > |t|    <.0001
+                                    Sign           M      21.5    Pr >= |M|   <.0001
+                                    Signed Rank    S       473    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.904353    Pr < W       0.0006
+                              Kolmogorov-Smirnov    D     0.106305    Pr > D      >0.1500
+                              Cramer-von Mises      W-Sq  0.088266    Pr > W-Sq    0.1610
+                              Anderson-Darling      A-Sq  0.765636    Pr > A-Sq    0.0447
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max    21.99104
+                                                99%         21.99104
+                                                95%         12.89261
+                                                90%          9.43164
+                                                75% Q3       7.51257
+                                                50% Median   4.83459
+                                                25% Q1       2.35133
+                                                10%          0.00000
+                                                5%           0.00000
+                                                1%           0.00000
+                                                0% Min       0.00000
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                0        53   10.8887        51
+                                                0        50   11.4624         4
+                                                0        49   12.8926         1
+                                                0        48   13.7260        41
+                                                0        40   21.9910        35
+
+
+                                                     Missing Values
+ 
+                                                         -----Percent Of-----
+                                          Missing                    Missing
+                                            Value   Count  All Obs       Obs
+
+                                                .       9    15.00    100.00
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    13
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    14
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    15
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    16
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    17
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    18
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    19
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  duration_min
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean                   4.9225    Sum Observations        295.35
+                            Std Deviation       5.7432571    Variance            32.9850021
+                            Skewness           3.23055802    Kurtosis            10.8587928
+                            Uncorrected SS      3399.9755    Corrected SS        1946.11513
+                            Coeff Variation    116.673583    Std Error Mean       0.7414513
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     4.922500     Std Deviation            5.74326
+                                 Median   3.545000     Variance                32.98500
+                                 Mode     2.670000     Range                   29.41000
+                                                       Interquartile Range      2.89500
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  6.639006    Pr > |t|    <.0001
+                                    Sign           M        30    Pr >= |M|   <.0001
+                                    Signed Rank    S       915    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.583663    Pr < W       <.0001
+                              Kolmogorov-Smirnov    D     0.286805    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  1.472273    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  8.078220    Pr > A-Sq   <0.0050
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max      29.630
+                                                99%           29.630
+                                                95%           18.995
+                                                90%            9.120
+                                                75% Q3         5.265
+                                                50% Median     3.545
+                                                25% Q1         2.370
+                                                10%            1.050
+                                                5%             0.730
+                                                1%             0.220
+                                                0% Min         0.220
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                             0.22        58     10.27        45
+                                             0.37        43     13.12        54
+                                             0.63        18     24.87        44
+                                             0.83         9     27.77        38
+                                             0.90        20     29.63        60
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    20
+
+                                                The UNIVARIATE Procedure
+                                          Variable:  transformed_duration_min
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean               1.19897401    Sum Observations    71.9384405
+                            Std Deviation      0.88991752    Variance            0.79195319
+                            Skewness           -0.2330706    Kurtosis             1.7859135
+                            Uncorrected SS     132.977558    Corrected SS         46.725238
+                            Coeff Variation    74.2232534    Std Error Mean      0.11488786
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     1.198974     Std Deviation            0.88992
+                                 Median   1.265314     Variance                 0.79195
+                                 Mode     0.982078     Range                    4.90292
+                                                       Interquartile Range      0.79639
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  10.43604    Pr > |t|    <.0001
+                                    Sign           M        24    Pr >= |M|   <.0001
+                                    Signed Rank    S       838    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.947126    Pr < W       0.0114
+                              Kolmogorov-Smirnov    D     0.136819    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  0.232330    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  1.274451    Pr > A-Sq   <0.0050
+
+                                                Quantiles (Definition 5)
+
+                                                Level         Quantile
+                                                ----------  ----------
+                                                100% Max     3.3887874
+                                                99%          3.3887874
+                                                95%          2.8939000
+                                                90%          2.2089647
+                                                75% Q3       1.6590528
+                                                50% Median   1.2653143
+                                                25% Q1       0.8626674
+                                                10%          0.0410664
+                                                5%          -0.3241825
+                                                1%          -1.5141277
+                                                0% Min      -1.5141277
+
+                                                 Extreme Observations          
+
+                                              Lowest              Highest
+                                            Value       Obs     Value       Obs
+                                        ---------  --------  --------  --------
+                                        -1.514128        58   2.32923        45
+                                        -0.994252        43   2.57414        54
+                                        -0.462035        18   3.21366        44
+                                        -0.186330         9   3.32396        38
+                                        -0.105361        20   3.38879        60
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    21
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    22
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  campaign
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean                     1.05    Sum Observations            63
+                            Std Deviation      0.21978418    Variance            0.04830508
+                            Skewness           4.23613061    Kurtosis            16.4937753
+                            Uncorrected SS             69    Corrected SS              2.85
+                            Coeff Variation    20.9318264    Std Error Mean      0.02837402
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     1.050000     Std Deviation            0.21978
+                                 Median   1.000000     Variance                 0.04831
+                                 Mode     1.000000     Range                    1.00000
+                                                       Interquartile Range      0.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  37.00569    Pr > |t|    <.0001
+                                    Sign           M        30    Pr >= |M|   <.0001
+                                    Signed Rank    S       915    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.226759    Pr < W       <.0001
+                              Kolmogorov-Smirnov    D     0.539981    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  4.530058    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  21.624145    Pr > A-Sq   <0.0050
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max         2.0
+                                                99%              2.0
+                                                95%              1.5
+                                                90%              1.0
+                                                75% Q3           1.0
+                                                50% Median       1.0
+                                                25% Q1           1.0
+                                                10%              1.0
+                                                5%               1.0
+                                                1%               1.0
+                                                0% Min           1.0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                1        60         1        59
+                                                1        59         1        60
+                                                1        58         2        29
+                                                1        57         2        42
+                                                1        56         2        48
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    23
+
+                                                The UNIVARIATE Procedure
+                                            Variable:  transformed_campaign
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean               1.02071068    Sum Observations    61.2426407
+                            Std Deviation      0.09103759    Variance            0.00828784
+                            Skewness           4.23613061    Kurtosis            16.4937753
+                            Uncorrected SS             63    Corrected SS        0.48898269
+                            Coeff Variation    8.91903936    Std Error Mean       0.0117529
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     1.020711     Std Deviation            0.09104
+                                 Median   1.000000     Variance                 0.00829
+                                 Mode     1.000000     Range                    0.41421
+                                                       Interquartile Range      0.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  86.84754    Pr > |t|    <.0001
+                                    Sign           M        30    Pr >= |M|   <.0001
+                                    Signed Rank    S       915    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.226759    Pr < W       <.0001
+                              Kolmogorov-Smirnov    D     0.539981    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  4.530058    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  21.624145    Pr > A-Sq   <0.0050
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max     1.41421
+                                                99%          1.41421
+                                                95%          1.20711
+                                                90%          1.00000
+                                                75% Q3       1.00000
+                                                50% Median   1.00000
+                                                25% Q1       1.00000
+                                                10%          1.00000
+                                                5%           1.00000
+                                                1%           1.00000
+                                                0% Min       1.00000
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                1        60   1.00000        59
+                                                1        59   1.00000        60
+                                                1        58   1.41421        29
+                                                1        57   1.41421        42
+                                                1        56   1.41421        48
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    24
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    25
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  pdays
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean                       -1    Sum Observations           -60
+                            Std Deviation               0    Variance                     0
+                            Skewness                    .    Kurtosis                     .
+                            Uncorrected SS             60    Corrected SS                 0
+                            Coeff Variation             0    Std Error Mean               0
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     -1.00000     Std Deviation            0.00000
+                                 Median   -1.00000     Variance                 0.00000
+                                 Mode     -1.00000     Range                    0.00000
+                                                       Interquartile Range      0.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t         .    Pr > |t|         .
+                                    Sign           M       -30    Pr >= |M|   <.0001
+                                    Signed Rank    S      -915    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max          -1
+                                                99%               -1
+                                                95%               -1
+                                                90%               -1
+                                                75% Q3            -1
+                                                50% Median        -1
+                                                25% Q1            -1
+                                                10%               -1
+                                                5%                -1
+                                                1%                -1
+                                                0% Min            -1
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                               -1        60        -1        56
+                                               -1        59        -1        57
+                                               -1        58        -1        58
+                                               -1        57        -1        59
+                                               -1        56        -1        60
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    26
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  grp_pdays
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean                       -1    Sum Observations           -60
+                            Std Deviation               0    Variance                     0
+                            Skewness                    .    Kurtosis                     .
+                            Uncorrected SS             60    Corrected SS                 0
+                            Coeff Variation             0    Std Error Mean               0
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     -1.00000     Std Deviation            0.00000
+                                 Median   -1.00000     Variance                 0.00000
+                                 Mode     -1.00000     Range                    0.00000
+                                                       Interquartile Range      0.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t         .    Pr > |t|         .
+                                    Sign           M       -30    Pr >= |M|   <.0001
+                                    Signed Rank    S      -915    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max          -1
+                                                99%               -1
+                                                95%               -1
+                                                90%               -1
+                                                75% Q3            -1
+                                                50% Median        -1
+                                                25% Q1            -1
+                                                10%               -1
+                                                5%                -1
+                                                1%                -1
+                                                0% Min            -1
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                               -1        60        -1        56
+                                               -1        59        -1        57
+                                               -1        58        -1        58
+                                               -1        57        -1        59
+                                               -1        56        -1        60
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    27
+
+
+--------
+       0
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    28
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  previous
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean                        0    Sum Observations             0
+                            Std Deviation               0    Variance                     0
+                            Skewness                    .    Kurtosis                     .
+                            Uncorrected SS              0    Corrected SS                 0
+                            Coeff Variation             .    Std Error Mean               0
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     0.000000     Std Deviation            0.00000
+                                 Median   0.000000     Variance                 0.00000
+                                 Mode     0.000000     Range                    0.00000
+                                                       Interquartile Range      0.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t         .    Pr > |t|         .
+                                    Sign           M         0    Pr >= |M|   1.0000
+                                    Signed Rank    S         0    Pr >= |S|        .
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max           0
+                                                99%                0
+                                                95%                0
+                                                90%                0
+                                                75% Q3             0
+                                                50% Median         0
+                                                25% Q1             0
+                                                10%                0
+                                                5%                 0
+                                                1%                 0
+                                                0% Min             0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                0        60         0        56
+                                                0        59         0        57
+                                                0        58         0        58
+                                                0        57         0        59
+                                                0        56         0        60
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    29
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  grp_previous
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean                        0    Sum Observations             0
+                            Std Deviation               0    Variance                     0
+                            Skewness                    .    Kurtosis                     .
+                            Uncorrected SS              0    Corrected SS                 0
+                            Coeff Variation             .    Std Error Mean               0
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     0.000000     Std Deviation            0.00000
+                                 Median   0.000000     Variance                 0.00000
+                                 Mode     0.000000     Range                    0.00000
+                                                       Interquartile Range      0.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t         .    Pr > |t|         .
+                                    Sign           M         0    Pr >= |M|   1.0000
+                                    Signed Rank    S         0    Pr >= |S|        .
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max           0
+                                                99%                0
+                                                95%                0
+                                                90%                0
+                                                75% Q3             0
+                                                50% Median         0
+                                                25% Q1             0
+                                                10%                0
+                                                5%                 0
+                                                1%                 0
+                                                0% Min             0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                0        60         0        56
+                                                0        59         0        57
+                                                0        58         0        58
+                                                0        57         0        59
+                                                0        56         0        60
+
+
+                                                   The Jenner System               08:27 Monday, November 30, 2026    30
+
+
+--------
+       0

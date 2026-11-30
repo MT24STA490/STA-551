@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_pets_merge",
+  "source_file": "Assignment 1.sas",
+  "source_blob_sha": "34adee14844105772cfa894939419b1c7637d155",
+  "source_commit": "1bb3a74b87ab9f32582077ecf19b329c600f3e25",
+  "notes": "Merges the four pet-clinic CSVs with PROC SQL joins. Sample rows from each CSV are written to a temp folder by autoexec.sas so PROC IMPORT reads them; the paths in LIBNAME/DATAFILE point there. Logic unchanged."
+}

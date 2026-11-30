@@ -1,0 +1,750 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample rows copied from this repo's BankMarketingCSV.csv, written to a temp folder for PROC IMPORT */
+3          filename fb "%sysfunc(pathname(work))/BankMarketingCSV.csv";
+NOTE: Fileref FB assigned to /tmp/work/r_b8ae88c8501441de8df1d744818ac341/work/6e66f901-7259-4346-bbea-27ad256fdebe/BankMarketingCSV.csv.
+4          data _null_;
+5            file fb;
+6            infile datalines truncover;
+7            input;
+8            put _infile_;
+9          datalines;
+71         ;
+72         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref fb (/tmp/work/r_b8ae88c8501441de8df1d744818ac341/work/6e66f901-7259-4346-bbea-27ad256fdebe/BankMarketingCSV.csv)
+NOTE: Processing inline DATALINES (61 lines)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+73
+74
+75         /*********************************************
+76         Assignment 2
+77         Mikaela Taylor
+78         7/13/2023
+79         STA 551: Foundations in Data Science
+80          **********************************************/
+81         */defining the library shortcut name*/;
+82         LIBNAME sql "%sysfunc(pathname(work))";
+NOTE: Library SQL assigned path=/tmp/work/r_b8ae88c8501441de8df1d744818ac341/work/6e66f901-7259-4346-bbea-27ad256fdebe.
+83         */bringing in the data set from github;
+84         filename dat01 url 'https://github.com/MT24STA490/STA-551/blob/13e8eaba3cab04b5f973ec1af4abe0653d0c35ac/BankMarketingCSV.csv';
+NOTE: Fileref DAT01 assigned to device URL (payload: https://github.com/MT24STA490/STA-551/blob/13e8eaba3cab04b5f973ec1af4abe0653d0c35ac/BankMarketingCSV.csv).
+WARNING: FILENAME URL for DAT01 blocked by sandbox; fileref registered as empty source.
+85         */bringing in the data set from the folder;
+86
+87         PROC IMPORT OUT=SQL.data
+88         		DATAFILE="%sysfunc(pathname(work))/BankMarketingCSV.csv"
+89         		DBMS=CSV REPLACE;
+90         	GETNAMES=YES;
+91         	GUESSINGROWS=MAX;
+92         	DATAROW=2;
+93         RUN;
+NOTE: PROC IMPORT datafile=/tmp/work/r_b8ae88c8501441de8df1d744818ac341/work/6e66f901-7259-4346-bbea-27ad256fdebe/BankMarketingCSV.csv out=SQL.DATA
+
+60 rows created in SQL.DATA from /tmp/work/r_b8ae88c8501441de8df1d744818ac341/work/6e66f901-7259-4346-bbea-27ad256fdebe/BankMarketingCSV.csv.
+NOTE: SQL.DATA data set was successfully created.
+94
+95         */getting a look at the data set;
+96
+97         proc contents data=sql.data;
+98         run;
+NOTE: PROC CONTENTS data=SQL.DATA
+
+99
+100        *looking at frequency tables for catigorical variables;
+101
+102        PROC FREQ DATA=sql.data;
+103        	TABLES marital education default housing loan contact month poutcome;
+104        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+105
+106        ****AGE***;
+107        */finding any missing observations for age*/;
+108
+109        PROC SQL;
+110        	SELECT nmiss(age) FROM sql.data quit;
+111        	*/looking for null observations;
+112
+113        PROC SQL;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+114        	SELECT * FROM sql.data WHERE age IS NULL;
+115        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+116
+117        */looking at a boxplot for numerical variables, trying to find outliers.
+118        There were quite a few outliers found in age, but they all seemed like plausible observations
+119        all look like they are 70+*/;
+120        ods output sgplot=boxplot_data;
+NOTE: ODS OUTPUT: SGPLOT -> WORK.BOXPLOT_DATA
+121
+122        proc sgplot data=sql.data;
+123        	vbox age;
+124        run;
+NOTE: PROC SGPLOT data=SQL.DATA
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+WARNING: Output 'sgplot' was not created.  Make sure that the output object name, label, or path is spelled correctly.  Also, verify that the appropriate procedure options are used to produce the requested output object.  For example, verify that the NOPRINT option is not used.
+125
+126        *testing for normality, not normal;
+127
+128        proc univariate data=sql.data normal;
+129        	var age;
+130        	histogram age;
+131        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_age.svg
+132
+133        *transforming data to look more normal and get rid of right skew;
+134
+135        data sql.transformed_data;
+136        	set sql.data;
+137        	transformed_age=log(age);
+138        run;
+NOTE: DATA SQL.TRANSFORMED_DATA
+
+
+NOTE: There were 60 observations read from the data set SQL.DATA.
+NOTE: The data set SQL.TRANSFORMED_DATA has 60 observations and 35 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+139
+140        *new age variables looks more normal;
+141
+142        proc univariate data=sql.transformed_data normal;
+143        	var transformed_age;
+144        	histogram transformed_age;
+145        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_transformed_age.svg
+146
+147        ***JOB***;
+148        */finding any missing observations for job*/;
+149
+150        PROC SQL;
+151        	SELECT nmiss(job) FROM sql.data;
+152        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+153
+154        */looking for null observations;
+155
+156        PROC SQL;
+157        	SELECT * FROM sql.data WHERE job IS NULL;
+158        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+159
+160        ***MARITAL***;
+161        */finding any missing observations for marital*/;
+162
+163        PROC SQL;
+164        	SELECT nmiss(marital) FROM sql.data;
+165        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+166
+167        */looking for null observations;
+168
+169        PROC SQL;
+170        	SELECT * FROM sql.data WHERE marital IS NULL;
+171        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+172
+173        ***EDUCATION***;
+174        */finding any missing observations for education*/;
+175
+176        PROC SQL;
+177        	SELECT nmiss(education) FROM sql.data;
+178        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+179
+180        */looking for null observations;
+181
+182        PROC SQL;
+183        	SELECT * FROM sql.data WHERE education IS NULL;
+184        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+185
+186        ***DEFAULT***;
+187        */finding any missing observations for default*/;
+188
+189        PROC SQL;
+190        	SELECT nmiss(default) FROM sql.data;
+191        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+192
+193        */looking for null observations;
+194
+195        PROC SQL;
+196        	SELECT * FROM sql.data WHERE default IS NULL;
+197        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+198
+199        ***BALANCE***;
+200        */finding any missing observations for balance*/;
+201
+202        PROC SQL;
+203        	SELECT nmiss(balance) FROM sql.data;
+204        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+205
+206        */looking for null observations;
+207
+208        PROC SQL;
+209        	SELECT * FROM sql.data WHERE balance IS NULL;
+210        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+211
+212        */looking at a boxplot for numerical variables, trying to find outliers.Many outliers
+213        found in balance above and below*/;
+214        ods output sgplot=boxplot_data;
+NOTE: ODS OUTPUT: SGPLOT -> WORK.BOXPLOT_DATA
+215
+216        proc sgplot data=sql.data;
+217        	vbox balance;
+218        run;
+NOTE: PROC SGPLOT data=SQL.DATA
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+WARNING: Output 'sgplot' was not created.  Make sure that the output object name, label, or path is spelled correctly.  Also, verify that the appropriate procedure options are used to produce the requested output object.  For example, verify that the NOPRINT option is not used.
+219
+220        proc univariate data=sql.data normal;
+221        	var balance;
+222        	histogram balance;
+223        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_balance.svg
+224
+225        *transforming data by cube root to look more normal and get rid of right skew;
+226
+227        data sql.transformed_data;
+228        	set sql.transformed_data;
+229        	transformed_balance=(balance)**(1/3);
+230        run;
+NOTE: DATA SQL.TRANSFORMED_DATA
+
+NOTE: Invalid argument(s) to the exponential operator "**" at line 229 column 31.
+_=26 age=44 job=admin. marital=married education=secondary default=no balance=-372 housing=yes loan=no contact=unknown
+day=5 month=may duration=172 campaign=1 pdays=-1 previous=0 poutcome=unknown y=no edu=secondary hous_=yes mar=married
+pout=unknown cont=unknown def=no duration_min=2.87 trans_age=3.8066624898 new_bal=NA dur_min=1.353254507 grp_pd=-1
+grp_pre=0 grp_mon=Spri grp_job=Bus. grp_cmpn=1 y_num=0 transformed_age=3.7841896339 transformed_balance=. _ERROR_=1
+_N_=26
+NOTE: Invalid argument(s) to the exponential operator "**" at line 229 column 31.
+_=29 age=46 job=management marital=single education=secondary default=no balance=-246 housing=yes loan=no
+contact=unknown day=5 month=may duration=255 campaign=2 pdays=-1 previous=0 poutcome=unknown y=no edu=secondary
+hous_=yes mar=single pout=unknown cont=unknown def=no duration_min=4.25 trans_age=3.8501476017 new_bal=NA
+dur_min=1.6582280766 grp_pd=-1 grp_pre=0 grp_mon=Spri grp_job=Bus. grp_cmpn=2 y_num=0 transformed_age=3.8286413965
+transformed_balance=. _ERROR_=1 _N_=29
+NOTE: Invalid argument(s) to the exponential operator "**" at line 229 column 31.
+_=37 age=25 job=blue-collar marital=married education=secondary default=no balance=-7 housing=yes loan=no
+contact=unknown day=5 month=may duration=365 campaign=1 pdays=-1 previous=0 poutcome=unknown y=no edu=secondary
+hous_=yes mar=married pout=unknown cont=unknown def=no duration_min=6.08 trans_age=3.258096538 new_bal=NA
+dur_min=1.9572739077 grp_pd=-1 grp_pre=0 grp_mon=Spri grp_job=B.-Col.-Serv. grp_cmpn=1 y_num=0
+transformed_age=3.2188758249 transformed_balance=. _ERROR_=1 _N_=37
+NOTE: Invalid argument(s) to the exponential operator "**" at line 229 column 31.
+_=38 age=53 job=technician marital=married education=secondary default=no balance=-3 housing=no loan=no contact=unknown
+day=5 month=may duration=1666 campaign=1 pdays=-1 previous=0 poutcome=unknown y=no edu=secondary hous_=no mar=married
+pout=unknown cont=unknown def=no duration_min=27.77 trans_age=3.9889840466 new_bal=NA dur_min=3.3593331776 grp_pd=-1
+grp_pre=0 grp_mon=Spri grp_job=B.-Col.-Serv. grp_cmpn=1 y_num=0 transformed_age=3.9702919136 transformed_balance=.
+_ERROR_=1 _N_=38
+NOTE: Invalid argument(s) to the exponential operator "**" at line 229 column 31.
+_=46 age=36 job=admin. marital=single education=primary default=no balance=-171 housing=yes loan=no contact=unknown
+day=5 month=may duration=242 campaign=1 pdays=-1 previous=0 poutcome=unknown y=no edu=primary hous_=yes mar=single
+pout=unknown cont=unknown def=no duration_min=4.03 trans_age=3.6109179126 new_bal=NA dur_min=1.6154199841 grp_pd=-1
+grp_pre=0 grp_mon=Spri grp_job=Bus. grp_cmpn=1 y_num=0 transformed_age=3.5835189385 transformed_balance=. _ERROR_=1
+_N_=46
+NOTE: Invalid argument(s) to the exponential operator "**" at line 229 column 31.
+_=47 age=58 job=self-employed marital=married education=tertiary default=no balance=-364 housing=yes loan=no
+contact=unknown day=5 month=may duration=355 campaign=1 pdays=-1 previous=0 poutcome=unknown y=no edu=tertiary hous_=yes
+mar=married pout=unknown cont=unknown def=no duration_min=5.92 trans_age=4.0775374439 new_bal=NA dur_min=1.9344157696
+grp_pd=-1 grp_pre=0 grp_mon=Spri grp_job=Bus. grp_cmpn=1 y_num=0 transformed_age=4.0604430105 transformed_balance=.
+_ERROR_=1 _N_=47
+NOTE: Invalid argument(s) to the exponential operator "**" at line 229 column 31.
+_=52 age=48 job=management marital=divorced education=tertiary default=no balance=-244 housing=yes loan=no
+contact=unknown day=5 month=may duration=253 campaign=1 pdays=-1 previous=0 poutcome=unknown y=no edu=tertiary hous_=yes
+mar=divorced pout=unknown cont=unknown def=no duration_min=4.22 trans_age=3.8918202981 new_bal=NA dur_min=1.6524974019
+grp_pd=-1 grp_pre=0 grp_mon=Spri grp_job=Bus. grp_cmpn=1 y_num=0 transformed_age=3.8712010109 transformed_balance=.
+_ERROR_=1 _N_=52
+NOTE: Invalid argument(s) to the exponential operator "**" at line 229 column 31.
+_=54 age=42 job=admin. marital=single education=secondary default=no balance=-76 housing=yes loan=no contact=unknown
+day=5 month=may duration=787 campaign=1 pdays=-1 previous=0 poutcome=unknown y=no edu=secondary hous_=yes mar=single
+pout=unknown cont=unknown def=no duration_min=13.12 trans_age=3.7612001157 new_bal=NA dur_min=2.6475922321 grp_pd=-1
+grp_pre=0 grp_mon=Spri grp_job=Bus. grp_cmpn=1 y_num=0 transformed_age=3.7376696183 transformed_balance=. _ERROR_=1
+_N_=54
+NOTE: Invalid argument(s) to the exponential operator "**" at line 229 column 31.
+_=55 age=24 job=technician marital=single education=secondary default=no balance=-103 housing=yes loan=yes
+contact=unknown day=5 month=may duration=145 campaign=1 pdays=-1 previous=0 poutcome=unknown y=no edu=secondary
+hous_=yes mar=single pout=unknown cont=unknown def=no duration_min=2.42 trans_age=3.2188758249 new_bal=NA
+dur_min=1.2296405511 grp_pd=-1 grp_pre=0 grp_mon=Spri grp_job=B.-Col.-Serv. grp_cmpn=1 y_num=0
+transformed_age=3.1780538303 transformed_balance=. _ERROR_=1 _N_=55
+NOTE: Mathematical operations could not be performed at the following
+      places. The results of the operations have been set to missing
+      values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      9 at 229:31
+
+NOTE: There were 60 observations read from the data set SQL.TRANSFORMED_DATA.
+NOTE: The data set SQL.TRANSFORMED_DATA has 60 observations and 36 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+231
+232        *new balance variables looks more normal;
+233
+234        proc univariate data=sql.transformed_data normal;
+235        	var transformed_balance;
+236        	histogram transformed_balance;
+237        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_transformed_balance.svg
+238
+239        ***HOUSING***;
+240        */finding any missing observations for housing*/;
+241
+242        PROC SQL;
+243        	SELECT nmiss(housing) FROM sql.data;
+244        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+245
+246        */looking for null observations;
+247
+248        PROC SQL;
+249        	SELECT * FROM sql.data WHERE housing IS NULL;
+250        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+251
+252        ***LOAN***;
+253        */finding any missing observations for loan*/;
+254
+255        PROC SQL;
+256        	SELECT nmiss(loan) FROM sql.data;
+257        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+258
+259        */looking for null observations;
+260
+261        PROC SQL;
+262        	SELECT * FROM sql.data WHERE loan IS NULL;
+263        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+264
+265        ***CONTACT***;
+266        */finding any missing observations for contact*/;
+267
+268        PROC SQL;
+269        	SELECT nmiss(contact) FROM sql.data;
+270        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+271
+272        */looking for null observations;
+273
+274        PROC SQL;
+275        	SELECT * FROM sql.data WHERE contact IS NULL;
+276        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+277
+278        ***DAY***;
+279        */finding any missing observations for day*/;
+280
+281        PROC SQL;
+282        	SELECT nmiss(day) FROM sql.data;
+283        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+284
+285        */looking for null observations;
+286
+287        PROC SQL;
+288        	SELECT * FROM sql.data WHERE day IS NULL;
+289        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+290
+291        */ no outliers found in day varaible*;
+292        ods output sgplot=boxplot_data;
+NOTE: ODS OUTPUT: SGPLOT -> WORK.BOXPLOT_DATA
+293
+294        proc sgplot data=sql.data;
+295        	vbox day;
+296        run;
+NOTE: PROC SGPLOT data=SQL.DATA
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+WARNING: Output 'sgplot' was not created.  Make sure that the output object name, label, or path is spelled correctly.  Also, verify that the appropriate procedure options are used to produce the requested output object.  For example, verify that the NOPRINT option is not used.
+297
+298        ***MONTH***;
+299        */finding any missing observations for month*/;
+300
+301        PROC SQL;
+302        	SELECT nmiss(month) FROM sql.data;
+303        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+304
+305        */looking for null observations;
+306
+307        PROC SQL;
+308        	SELECT * FROM sql.data WHERE month IS NULL;
+309        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+310
+311        ***DURATION***;
+312        */finding any missing observations for duration*/;
+313
+314        PROC SQL;
+315        	SELECT nmiss(duration) FROM sql.data;
+316        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+317
+318        */looking for null observations;
+319
+320        PROC SQL;
+321        	SELECT * FROM sql.data WHERE duration IS NULL;
+322        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+323
+324        */many outliers found in duration, mostly above 500*/;
+325        ods output sgplot=boxplot_data;
+NOTE: ODS OUTPUT: SGPLOT -> WORK.BOXPLOT_DATA
+326
+327        proc sgplot data=sql.data;
+328        	vbox duration;
+329        run;
+NOTE: PROC SGPLOT data=SQL.DATA
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg
+WARNING: Output 'sgplot' was not created.  Make sure that the output object name, label, or path is spelled correctly.  Also, verify that the appropriate procedure options are used to produce the requested output object.  For example, verify that the NOPRINT option is not used.
+330
+331        *dividing duration by 60 to go by minutes rather then seconds;
+332
+333        PROC SQL;
+334        	CREATE TABLE sql.new_duration_var AS SELECT *, round(duration/60.0, 0.1) AS
+335        		duration_min FROM sql.transformed_data;
+336        QUIT;
+NOTE: PROC SQL 
+
+WARNING: Variable duration_min already exists on file SQL.NEW_DURATION_VAR.
+NOTE: Table SQL.NEW_DURATION_VAR created.
+NOTE: PROC SQL statement used.
+337
+338        *testing for normality, not normal;
+339
+340        proc univariate data=sql.new_duration_var normal;
+341        	var duration_min;
+342        	histogram duration_min;
+343        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_duration_min.svg
+344
+345        *transforming data to look more normal and get rid of right skew;
+346
+347        data sql.transformed_data;
+348        	set sql.new_duration_var;
+349        	transformed_duration_min=log(duration_min);
+350        run;
+NOTE: DATA SQL.TRANSFORMED_DATA
+
+
+NOTE: There were 60 observations read from the data set SQL.NEW_DURATION_VAR.
+NOTE: The data set SQL.TRANSFORMED_DATA has 60 observations and 37 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+351
+352        *new duration variables looks more normal;
+353
+354        proc univariate data=sql.transformed_data normal;
+355        	var transformed_duration_min;
+356        	histogram transformed_duration_min;
+357        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_transformed_duration_min.svg
+358
+359        ***CAMPAIGN***;
+360        */finding any missing observations for campaign*/;
+361
+362        PROC SQL;
+363        	SELECT nmiss(campaign) FROM sql.data;
+364        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+365
+366        */looking for null observations;
+367
+368        PROC SQL;
+369        	SELECT * FROM sql.data WHERE campaign IS NULL;
+370        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+371
+372        */many outliers found in campaign, mostly upward outliers, looks like above 5ish*/;
+373        ods output sgplot=boxplot_data;
+NOTE: ODS OUTPUT: SGPLOT -> WORK.BOXPLOT_DATA
+374
+375        proc sgplot data=sql.data;
+376        	vbox campaign;
+377        run;
+NOTE: PROC SGPLOT data=SQL.DATA
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot4.svg
+WARNING: Output 'sgplot' was not created.  Make sure that the output object name, label, or path is spelled correctly.  Also, verify that the appropriate procedure options are used to produce the requested output object.  For example, verify that the NOPRINT option is not used.
+378
+379        *testing for normality, not normal, skewed right;
+380
+381        proc univariate data=sql.data normal;
+382        	var campaign;
+383        	histogram campaign;
+384        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_campaign.svg
+385
+386        *transforming data to look more normal and get rid of right skew;
+387
+388        data sql.transformed_data;
+389        	set sql.transformed_data;
+390        	transformed_campaign=(campaign)**(1/2);
+391        run;
+NOTE: DATA SQL.TRANSFORMED_DATA
+
+
+NOTE: There were 60 observations read from the data set SQL.TRANSFORMED_DATA.
+NOTE: The data set SQL.TRANSFORMED_DATA has 60 observations and 38 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+392
+393        *new duration variables looks the same;
+394
+395        proc univariate data=sql.transformed_data normal;
+396        	var transformed_campaign;
+397        	histogram transformed_campaign;
+398        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_transformed_campaign.svg
+399
+400        ***PDAYS***;
+401        */finding any missing observations for pdays*/;
+402
+403        PROC SQL;
+404        	SELECT nmiss(pdays) FROM sql.data;
+405        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+406
+407        */looking for null observations;
+408
+409        PROC SQL;
+410        	SELECT * FROM sql.data WHERE pdays IS NULL;
+411        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+412
+413        */resulted in mostly outliers*/;
+414        ods output sgplot=boxplot_data;
+NOTE: ODS OUTPUT: SGPLOT -> WORK.BOXPLOT_DATA
+415
+416        proc sgplot data=sql.data;
+417        	vbox pdays;
+418        run;
+NOTE: PROC SGPLOT data=SQL.DATA
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot5.svg
+WARNING: Output 'sgplot' was not created.  Make sure that the output object name, label, or path is spelled correctly.  Also, verify that the appropriate procedure options are used to produce the requested output object.  For example, verify that the NOPRINT option is not used.
+419
+420        *testing for normality, not normal, skewed right, maybe grouping would work?sparse groups;
+421
+422        proc univariate data=sql.data normal;
+423        	var pdays;
+424        	histogram pdays;
+425        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_pdays.svg
+426
+427        data sql.transformed_data;
+428        	set sql.transformed_data;
+429
+430        	if pdays=-1 then
+431        		grp_pdays=-1;
+432
+433        	if pdays ge 0 then
+434        		grp_pdays=1;
+435        run;
+NOTE: DATA SQL.TRANSFORMED_DATA
+
+
+NOTE: There were 60 observations read from the data set SQL.TRANSFORMED_DATA.
+NOTE: The data set SQL.TRANSFORMED_DATA has 60 observations and 39 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+436
+437        proc univariate data=sql.transformed_data normal;
+438        	var grp_pdays;
+439        	histogram grp_pdays;
+440        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_grp_pdays.svg
+441
+442        ***PREVIOUS***;
+443        */finding any missing observations for previous*/;
+444
+445        PROC SQL;
+446        	SELECT nmiss(previous) FROM sql.data;
+447        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+448
+449        */looking for null observations;
+450
+451        PROC SQL;
+452        	SELECT * FROM sql.data WHERE previous IS NULL;
+453        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+454
+455        *a couple outliers found in previous variable;
+456        ods output sgplot=boxplot_data;
+NOTE: ODS OUTPUT: SGPLOT -> WORK.BOXPLOT_DATA
+457
+458        proc sgplot data=sql.data;
+459        	vbox previous;
+460        run;
+NOTE: PROC SGPLOT data=SQL.DATA
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot6.svg
+WARNING: Output 'sgplot' was not created.  Make sure that the output object name, label, or path is spelled correctly.  Also, verify that the appropriate procedure options are used to produce the requested output object.  For example, verify that the NOPRINT option is not used.
+461
+462        *testing for normality, not normal, skewed right, maybe grouping would work?;
+463
+464        proc univariate data=sql.data normal;
+465        	var previous;
+466        	histogram previous;
+467        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_previous.svg
+468
+469        *grouping previous data;
+470
+471        data sql.transformed_data;
+472        	set sql.transformed_data;
+473
+474        	if previous=0 then
+475        		grp_previous=0;
+476
+477        	if previous > 0 then
+478        		grp_previous=1;
+479        run;
+NOTE: DATA SQL.TRANSFORMED_DATA
+
+
+NOTE: There were 60 observations read from the data set SQL.TRANSFORMED_DATA.
+NOTE: The data set SQL.TRANSFORMED_DATA has 60 observations and 40 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+480
+481        proc univariate data=sql.transformed_data normal;
+482        	var grp_previous;
+483        	histogram grp_previous;
+484        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_grp_previous.svg
+485
+486        ***POUTCOME***;
+487        */finding any missing observations for poutcome*/;
+488
+489        PROC SQL;
+490        	SELECT nmiss(poutcome) FROM sql.data;
+491        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+492
+493        */looking for null observations;
+494
+495        PROC SQL;
+496        	SELECT * FROM sql.data WHERE poutcome IS NULL;
+497        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+498
+499        **************PAIRWISE COMPARISONS*************;
+500
+501        proc sgscatter data=sql.transformed_data;
+502        	matrix transformed_age transformed_duration_min day transformed_balance
+503        		campaign / group=y diagonal=(histogram kernel);
+504        run;
+NOTE: PROC SGSCATTER data=SQL.TRANSFORMED_DATA
+
+NOTE: PROC SGSCATTER output written to: ./ods_output/sgscatter.svg

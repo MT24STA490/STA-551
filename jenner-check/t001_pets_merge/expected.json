@@ -1,0 +1,32 @@
+{
+  "_captured_at": "2026-11-30T08:27:57.536521Z",
+  "_captured_run_id": "r_3693040a22e446eaa5e9c274d0280d9b",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: SQL.INFO data set was successfully created.",
+    "NOTE: SQL.OWNER data set was successfully created.",
+    "NOTE: SQL.DETAILS data set was successfully created.",
+    "NOTE: SQL.HISTORY data set was successfully created."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "FILENAME URL for DATA1 blocked by sandbox; fileref registered as empty source.",
+      "FILENAME URL for DATA2 blocked by sandbox; fileref registered as empty source.",
+      "FILENAME URL for DATA3 blocked by sandbox; fileref registered as empty source.",
+      "FILENAME URL for DATA4 blocked by sandbox; fileref registered as empty source.",
+      "Variable proceduretype already exists on file SQL.FULLTJOIN0.",
+      "Variable proceduresubcode already exists on file SQL.FULLTJOIN0.",
+      "Variable prosubcode already exists on file SQL.FULLTJOIN0.",
+      "Variable key already exists on file SQL.FULLTJOIN0.",
+      "Variable petid already exists on file SQL.FULLTJOIN1.",
+      "Variable name already exists on file SQL.FULLTJOIN2.",
+      "Variable ownerid already exists on file SQL.FULLTJOIN2."
+    ]
+  }
+}
